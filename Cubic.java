@@ -77,13 +77,13 @@ public class Cubic {
         boolean rotate_clockwise = (sign == 1 && times != 3) || (sign != 1 && timesAbs == 3);
 
         switch (rotateType) {
-            case "R":
+            case "R": // works
                 rotateRight(rotates, rotate_clockwise);
                 break;
-            case "L":
+            case "L": // works
                 rotateLeft(rotates, rotate_clockwise);
                 break;
-            case "U":
+            case "U": 
                 rotateUp(rotates, rotate_clockwise);
                 break;
             case "D":
@@ -223,10 +223,23 @@ public class Cubic {
     }
 
     private void rotateMiddle(int rotates, boolean rotate_clockwise) {
+        // not created yet
+        
         if (rotate_clockwise) {
-
+            rotateSideRight(rotates, rotate_clockwise);
+            if (rotates == 1) {
+                rotRight90(cube[3]);
+            } else {
+                transpose(cube[3]);
+            }
         } else {
+            rotateSideRight(rotates, rotate_clockwise);
 
+            if (rotates == 1) {
+                rotLeft90(cube[3]);
+            } else {
+                transpose(cube[3]);
+            }
         }
     }
 
@@ -280,7 +293,7 @@ public class Cubic {
         }
     }
 
-    ///////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////
     public String toString() {
         StringBuilder str = new StringBuilder();
 
@@ -325,6 +338,7 @@ public class Cubic {
         return str.toString();
     }
 
+    ////////////////////////////////////////////////////////////
     public Cubic(boolean shuffled) {
         if (shuffled) {
             IO.println("Not created yet");
